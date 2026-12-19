@@ -153,12 +153,12 @@ export const faqs = [
   {
     question: "What are the opening hours?",
     answer:
-      "[PLACEHOLDER: Confirm opening hours.] The latest hours are always listed on our Contact page, and you can confirm on WhatsApp before visiting.",
+      "Opening hours are listed on our Contact page — please confirm on WhatsApp before visiting, as timings can change on event days.",
   },
   {
     question: "How much do services cost?",
     answer:
-      "[PLACEHOLDER: Add confirmed prices.] Prices for each service are listed on the Services page. For colour, keratin and bridal work the final price depends on hair length and condition, so message us on WhatsApp for an exact quote.",
+      "Message us on WhatsApp for the current price of any service. For colour, keratin and bridal work the final price depends on hair length and condition, so we will confirm an exact quote before your appointment.",
   },
   {
     question: "Do I need an appointment, or can I walk in?",
@@ -189,3 +189,15 @@ export function whatsappLink(message: string) {
 export const generalWhatsapp = whatsappLink(
   "Assalam-o-Alaikum, I would like to ask about an appointment at Care and Fair."
 );
+
+// Display helpers: unconfirmed [PLACEHOLDER] values are shown discreetly
+// to visitors instead of leaking raw placeholder text.
+export function displayPrice(price: string): string {
+  return price.includes("[PLACEHOLDER") ? "Ask us" : price;
+}
+export function displayDuration(duration: string): string {
+  return duration.includes("[PLACEHOLDER") ? "By appointment" : duration;
+}
+export function displayHours(hours: string): string {
+  return hours.includes("[PLACEHOLDER") ? "Call to confirm" : hours;
+}

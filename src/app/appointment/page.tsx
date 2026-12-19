@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BookingForm from "@/components/BookingForm";
-import { salon } from "@/data/salon";
+import { salon, displayHours } from "@/data/salon";
 
 export const metadata: Metadata = {
   title: "Book Appointment | Care and Fair Mansehra",
@@ -24,7 +24,7 @@ export default function AppointmentPage() {
               <p>Booked appointments are taken first. For bridal and keratin, please book ahead.</p>
               <ul className="timings">
                 {salon.timings.map((t) => (
-                  <li key={t.day}><span>{t.day}</span><span>{t.hours}</span></li>
+                  <li key={t.day}><span>{t.day}</span><span>{displayHours(t.hours)}</span></li>
                 ))}
               </ul>
             </div>

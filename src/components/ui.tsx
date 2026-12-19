@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { generalWhatsapp, type Service } from "@/data/salon";
+import { generalWhatsapp, type Service, displayPrice, displayDuration } from "@/data/salon";
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
@@ -8,8 +8,8 @@ export function ServiceCard({ service }: { service: Service }) {
       <h3>{service.name}</h3>
       <p>{service.short}</p>
       <div className="card-meta">
-        <span>{service.duration}</span>
-        <span className="price">{service.price}</span>
+        <span>{displayDuration(service.duration)}</span>
+        <span className="price">{displayPrice(service.price)}</span>
       </div>
       <Link className="card-link" href={`/services/${service.slug}/`}>
         View details →

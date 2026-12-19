@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ServiceCard } from "@/components/ui";
-import { salon, services, whatsappLink } from "@/data/salon";
+import { salon, services, whatsappLink, displayPrice, displayDuration } from "@/data/salon";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -52,8 +52,8 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
           </div>
           <aside className="booking-box">
             <h3>Book {service.name}</h3>
-            <div className="row"><span>Duration</span><span>{service.duration}</span></div>
-            <div className="row"><span>Price</span><span>{service.price}</span></div>
+            <div className="row"><span>Duration</span><span>{displayDuration(service.duration)}</span></div>
+            <div className="row"><span>Price</span><span>{displayPrice(service.price)}</span></div>
             <div className="row"><span>Location</span><span>Old College Road, Mansehra</span></div>
             <a href={bookLink} target="_blank" rel="noreferrer" className="btn btn-copper">
               Book on WhatsApp

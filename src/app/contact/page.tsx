@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { generalWhatsapp, salon } from "@/data/salon";
+import { generalWhatsapp, salon, displayHours } from "@/data/salon";
 
 export const metadata: Metadata = {
   title: "Contact | Care and Fair Mansehra",
@@ -36,7 +36,7 @@ export default function ContactPage() {
             <h3>◷ Opening Hours</h3>
             <ul className="timings timings-light" style={{ marginTop: 6 }}>
               {salon.timings.map((t) => (
-                <li key={t.day}><span>{t.day}</span><span>{t.hours}</span></li>
+                <li key={t.day}><span>{t.day}</span><span>{displayHours(t.hours)}</span></li>
               ))}
             </ul>
           </div>

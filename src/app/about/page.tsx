@@ -18,13 +18,12 @@ export default function AboutPage() {
       <section className="section" style={{ paddingTop: 36 }}>
         <div className="wrap why">
           <div>
-            {salon.about.paragraphs.map((p) => (
+            {salon.about.paragraphs.filter((p) => !p.includes("[PLACEHOLDER")).map((p) => (
               <p key={p.slice(0, 24)} style={{ color: "var(--muted)", marginBottom: 18, fontSize: "1.05rem" }}>{p}</p>
             ))}
             <div className="info-card" style={{ marginTop: 28 }}>
               <h3>Meet the owner</h3>
-              <p>{salon.owner}</p>
-              <p style={{ marginTop: 8 }}>[PLACEHOLDER: A short line about the owner, experience and speciality.]</p>
+              <p>{salon.owner.includes("[PLACEHOLDER") ? "The owner personally looks after appointments and bridal bookings — message on WhatsApp and you will speak to the salon directly." : salon.owner}</p>
             </div>
           </div>
           <div className="why-list">

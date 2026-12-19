@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CtaBand, ServiceCard } from "@/components/ui";
-import { faqs, generalWhatsapp, salon, services } from "@/data/salon";
+import { faqs, generalWhatsapp, salon, services, displayHours, displayPrice } from "@/data/salon";
 
 export default function Home() {
   return (
@@ -31,7 +31,7 @@ export default function Home() {
             <p>A few favourites — see the full menu with prices on the Services page.</p>
             <ul>
               {services.slice(0, 4).map((s) => (
-                <li key={s.slug}><span>{s.name}</span><span>{s.price}</span></li>
+                <li key={s.slug}><span>{s.name}</span><span>{displayPrice(s.price)}</span></li>
               ))}
             </ul>
             <a href={generalWhatsapp} target="_blank" rel="noreferrer" className="btn btn-copper">
@@ -94,7 +94,7 @@ export default function Home() {
             <p>{salon.address}. Walk-ins welcome when a chair is free; booked appointments come first.</p>
             <ul className="timings">
               {salon.timings.map((t) => (
-                <li key={t.day}><span>{t.day}</span><span>{t.hours}</span></li>
+                <li key={t.day}><span>{t.day}</span><span>{displayHours(t.hours)}</span></li>
               ))}
             </ul>
           </div>

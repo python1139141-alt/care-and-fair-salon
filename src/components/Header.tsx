@@ -42,7 +42,7 @@ export default function Header() {
             {open ? "✕" : "☰"}
           </button>
         </div>
-        <div className={`mobile-nav wrap ${open ? "open" : ""}`}>
+        <div className={`mobile-nav ${open ? "open" : ""}`}>
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
           ))}

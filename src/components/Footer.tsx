@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { salon, services } from "@/data/salon";
+import { salon, services, displayHours } from "@/data/salon";
 
 export default function Footer() {
   return (
@@ -31,7 +31,7 @@ export default function Footer() {
             <h3>Opening Hours</h3>
             <ul className="timings">
               {salon.timings.map((t) => (
-                <li key={t.day}><span>{t.day}</span><span>{t.hours}</span></li>
+                <li key={t.day}><span>{t.day}</span><span>{displayHours(t.hours)}</span></li>
               ))}
             </ul>
           </div>
